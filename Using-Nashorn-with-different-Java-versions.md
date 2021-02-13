@@ -1,6 +1,6 @@
 Nashorn has two distribution channels:
-* it ships as a built-in component of OpenJDK-based distributions from Java 8 to Java 14. It no longer ships starting with Java 15.
-* it is available as a standalone library distributed on [Maven Central](https://search.maven.org/artifact/org.openjdk.nashorn/nashorn-core). The standalone library is usable with Java 11 and above.
+* it ships as a built-in component of OpenJDK-based Java distributions between Java versions 8 to 14. It no longer ships starting with Java 15 and is not actively developed.
+* it is available as a standalone library distributed on [Maven Central](https://search.maven.org/artifact/org.openjdk.nashorn/nashorn-core). The standalone library is usable with Java 11 and above and is actively developed.
 
 We'll refer to these as "built-in" and "standalone" versions of Nashorn. The table below summarizes what versions of Java can use what version of Nashorn:
 
@@ -21,5 +21,3 @@ Some consideration is necessary if you want to distribute an application that us
 `ScriptEngineManager.getEngineByName("nashorn")` then you will get:
   * standalone Nashorn, if you loaded Nashorn as a module through the `--module-path` option as it gets precedence there, but
   * built-in Nashorn, if standalone Nashorn is loaded on the ordinary classpath.
-
-Note also that only standalone Nashorn is actively developed. It was originally forked from the last built-in version in Java 14.
