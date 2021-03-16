@@ -15,7 +15,7 @@ Note that the name of the type is always a string for a fully qualified name.
 
 You can use any of these types to create new instances, e.g.:
 ```javascript
- var anArrayList = new Java.type("java.util.ArrayList")
+ var anArrayList = new (Java.type("java.util.ArrayList"))
 ```
 or
 ```javascript
@@ -122,7 +122,7 @@ Note that in every one of these cases if you are trying to instantiate an abstra
 
 The use of functions can be taken even further; if you are invoking a Java method that takes a SAM type, you can simply pass in a function object, and Nashorn will know what you meant:
 ```javascript
- var timer = new Java.type("java.util.Timer")
+ var timer = new (Java.type("java.util.Timer"))
  timer.schedule(function() { print("Hello World!") })
 ```         
 Here, `Timer.schedule()` expects a `TimerTask` as its argument, so Nashorn creates an instance of a TimerTask subclass and uses the passed function to implement its only abstract method, `run()`. In this usage though, you can't use non-default constructors; the type must be either an interface, or must have a protected or public no-arg constructor.
