@@ -32,7 +32,7 @@ This method is useful if you need to pass a script array (or an object graph con
 While Nashorn automatically converts native script arrays (those of script class `Array`) to either Java arrays or to `Collection`, `List`, `Queue`, and `Deque` interface, it won't do that for other objects that might still be "array-like". A script object is array-like if it has a `length` property and `push`, `pop`, `shift`, `unshift`, and `splice` methods, with the expectation that all of them have same behaviors as the native script arrays. Using `Java.to` you can explicitly convert such array-like objects to Java arrays or collections:
 ```javascript
 var someArrayLike = ...
-javaObj.methodExpectingArray(Java.to(someArrayLike))
+javaObj.methodExpectingIntArray(Java.to(someArrayLike, Java.type("int[]"))
 ```
 If converting to lists or queues, the adapter will call `splice` to add or remove elements in the middle of the list, `push`, and `unshift` to add elements to the start and end of the list, and `pop` and `shift` to remove elements from the start and end of the list. 
 
